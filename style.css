@@ -1,0 +1,220 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --key: 76px;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: #111;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.screen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(100vw, 430px);
+  height: 100vh;
+  height: min(100dvh, 900px);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s, visibility 0.6s;
+}
+
+.screen.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 500px) {
+  .screen {
+    border-radius: 40px;
+  }
+}
+
+#lock {
+  background: #3b3128 url("wallpaper.png") center / cover no-repeat;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#lock::after {
+    content: "";
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    width: 134px;
+    height: 5px;
+    margin-left: -67px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+#lock-info {
+    position: absolute;
+    inset: 0;
+    padding-top: 11%;
+    text-align: center;
+    cursor: pointer;
+    transition: opacity 0.4s;
+}
+
+#lock-date {
+    font-size: 20px;
+    font-weight: 500;
+    color: #3b3128;
+    text-shadow: none
+}
+
+#lock-time {
+    margin-top: 2px;
+    font-size: 92px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -3px;
+    color: #3b3128;
+    text-shadow: none;
+}
+
+#lock-hint {
+    position: absolute;
+    bottom: 44px;
+    left: 0;
+    width: 100%;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+    animation: float 2s ease-in-out infinite;
+    color: #3b3128;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.55s;
+    }
+    50% {
+        transform: translateY(-6px);
+        opacity: 1;
+    }
+}
+
+#passcode {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16% 0 52px;
+  background: rgba(0, 0, 0, 0.28);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  transition: opacity 0.4s;
+}
+
+#passcode p {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+#passcode #error {
+  height: 18px;
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #ffc9b3;
+}
+
+#dots {
+  display: flex;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+#dots span {
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  transition: background 0.15s;
+}
+
+#dots span.filled {
+  background: #fff;
+}
+
+#dots.shake {
+  animation: shake 0.4s;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+#keypad {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(3, var(--key));
+  gap: 16px 22px;
+}
+
+#keypad button{
+  width: var(--key);
+  height: var(--key);
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-family: inherit;
+  font-size: 32px;
+  cursor: pointer;
+  transition: background 0.15s;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+#keypad button:active {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+#keypad button[data-key="del"] {
+  background: transparent;
+  font-size: 26px;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+@media (max-height: 700px) {
+  :root {
+    --key: 62px;
+  }
+  #keypad {
+    gap: 12px 20px  ;
+  }
+  #passcode {
+    padding-top: 12%;
+  }
+}

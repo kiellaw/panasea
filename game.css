@@ -1,0 +1,273 @@
+/* ===== GAME: TANGKAP HATI ===== */
+#game {
+  background:
+    radial-gradient(90% 50% at 50% 105%, #2c1228 0%, transparent 70%),
+    radial-gradient(100% 50% at 50% 0%, #16203a 0%, #0b0d12 72%);
+}
+
+#g-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: pointer;
+}
+
+/* app-body nutupin canvas, jadi klik harus tembus kecuali ke tombol */
+#game .app-body { pointer-events: none; }
+#game .back,
+#game .g-btn { pointer-events: auto; }
+
+#game .a-head { position: relative; z-index: 3; }
+
+/* ---- HUD progres ---- */
+#g-hud {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 0 4px;
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+#g-hud.off { opacity: 0; transform: translateY(-8px); }
+
+#g-hud > i {
+  font-size: 20px;
+  color: #ff6b6b;
+  filter: drop-shadow(0 0 6px rgba(255, 80, 110, 0.7));
+}
+
+#g-hud.pop > i { animation: gPop 0.35s ease; }
+
+@keyframes gPop {
+  50% { transform: scale(1.4); }
+}
+
+#g-bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+#g-fill {
+  position: relative;
+  width: 0;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #ff8fa0, #ff3c5f);
+  box-shadow: 0 0 12px rgba(255, 70, 100, 0.8);
+  transition: width 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+#g-fill::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: #ffd9df;
+  box-shadow: 0 0 12px 3px rgba(255, 90, 120, 0.9);
+}
+
+#g-count {
+  min-width: 42px;
+  text-align: right;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: #8da4c4;
+}
+
+/* ---- kartu intro ---- */
+#g-intro {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 50%;
+  padding: 30px 24px 26px;
+  text-align: center;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  transform: translateY(-50%);
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+#g-intro.off {
+  opacity: 0;
+  transform: translateY(-46%) scale(0.96);
+}
+
+.g-bigheart {
+  font-size: 46px;
+  color: #ff5c78;
+  filter: drop-shadow(0 0 14px rgba(255, 70, 100, 0.8));
+  animation: gBeat 1.5s ease-in-out infinite;
+}
+
+@keyframes gBeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.18); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.12); }
+}
+
+#g-intro h3 {
+  margin: 8px 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: 400;
+  font-style: italic;
+  color: #ffd6dc;
+}
+
+#g-intro p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #aab5c9;
+}
+
+.g-legend {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin: 18px 0 22px;
+  font-size: 14px;
+  color: #cfd6e4;
+}
+
+.g-legend span { display: flex; align-items: center; gap: 6px; }
+.g-legend i { font-size: 18px; }
+.g-legend .r { color: #ff6b6b; }
+.g-legend .y { color: #ffcf5e; }
+
+.g-btn {
+  padding: 13px 34px;
+  border: none;
+  border-radius: 30px;
+  background: #e9edf5;
+  color: #0b0d12;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(143, 176, 220, 0.25);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s;
+}
+
+.g-btn:active { transform: scale(0.94); }
+
+.g-btn.ghost {
+  background: rgba(255, 255, 255, 0.1);
+  color: #eef1f7;
+  box-shadow: none;
+}
+
+/* ---- hint ---- */
+#g-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 52px;
+  text-align: center;
+  font-size: 13px;
+  color: #6f7b92;
+  transition: opacity 0.6s;
+  animation: gFloat 2s ease-in-out infinite;
+}
+
+#g-hint.off { opacity: 0; animation: none; }
+
+@keyframes gFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* ---- pesan akhir ---- */
+#g-final {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 53%;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.g-line {
+  opacity: 0;
+  transform: translateY(16px);
+  filter: blur(8px);
+  transition: opacity 1.4s ease, transform 1.4s cubic-bezier(0.2, 0.9, 0.3, 1), filter 1.4s ease;
+}
+
+.g-line.on { opacity: 1; transform: none; filter: none; }
+
+#g-l0 {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #9fb2d0;
+}
+
+#g-l1,
+#g-l2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 36px;
+  font-style: italic;
+  line-height: 1.15;
+  color: #ff8a9a;
+  text-shadow: 0 0 22px rgba(255, 70, 100, 0.55);
+}
+
+#g-l1 small,
+#g-l2 small {
+  display: block;
+  margin-bottom: 4px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  color: #8da4c4;
+  text-shadow: none;
+}
+
+#g-l2 em {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  color: #b9a79e;
+  text-shadow: none;
+}
+
+#g-l3 {
+  margin-top: 6px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  color: #f2d2c4;
+}
+
+#g-act {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+#g-act:not(.on) .g-btn { pointer-events: none; }
+
+@media (max-height: 700px) {
+  #g-final { top: 52%; gap: 6px; }
+  #g-l1, #g-l2 { font-size: 31px; }
+  #g-l3 { font-size: 20px; }
+  #g-act { margin-top: 8px; }
+}

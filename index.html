@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>kau panasea bagiku?</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="apps.css" />
+    <link rel="stylesheet" href="game.css" />
+  </head>
+  <body>
+    <section id="lock" class="screen active">
+      <div id="lock-info">
+        <p id="lock-date">Jumat, 27 November</p>
+        <h1 id="lock-time">23.00</h1>
+        <p id="lock-hint">ketuk buat buka</p>
+      </div>
+
+      <div id="passcode" class="hidden">
+        <p>Masukin kode</p>
+        <div id="dots">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <p id="error"></p>
+        <div id="keypad">
+          <button data-key="1">1</button>
+          <button data-key="2">2</button>
+          <button data-key="3">3</button>
+          <button data-key="4">4</button>
+          <button data-key="5">5</button>
+          <button data-key="6">6</button>
+          <button data-key="7">7</button>
+          <button data-key="8">8</button>
+          <button data-key="9">9</button>
+          <span></span>
+          <button data-key="0">0</button>
+          <button data-key="del">&larr;</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="home" class="screen">
+      <div id="statusbar">
+        <span id="home-time">21:41</span>
+        <span id="status-icons">
+          <i class="ti ti-antenna-bars-5"></i>
+          <i class="ti ti-wifi"></i>
+          <i class="ti ti-battery-3"></i>
+        </span>
+      </div>
+
+      <div id="music-widget" class="paused">
+        <div id="cover">
+          <div id="vinyl"><span></span></div>
+        </div>
+        <div id="music-info">
+          <div>
+            <div id="music-top">
+              <small>SEDANG DIPUTAR</small>
+              <div id="eq"><i></i><i></i><i></i></div>
+            </div>
+            <h3>Panasea</h3>
+            <p>Rumah Sakit</p>
+          </div>
+          <div>
+            <div id="bar"><div id="bar-fill"></div></div>
+            <div id="controls">
+              <button id="play-btn" aria-label="Putar atau jeda">
+                <i class="ti ti-player-play"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="app-grid">
+        <button class="app" data-app="puisi" style="--i: 0">
+          <div class="icon" style="background: #f2b4a0">
+            <i class="ti ti-feather"></i>
+          </div>
+          <span>Baca ia kak</span>
+        </button>
+        <button class="app" data-app="foto" style="--i: 1">
+          <div class="icon" style="background: #9cc3a8">
+            <i class="ti ti-photo"></i>
+          </div>
+          <span>Foto</span>
+        </button>
+        <button class="app" data-app="game" style="--i: 2">
+          <div class="icon" style="background: #f2d27a">
+            <i class="ti ti-device-gamepad-2"></i>
+          </div>
+          <span>Game</span>
+        </button>
+        <button class="app" data-app="love" style="--i: 3">
+          <div class="icon" style="background: #e99b7a">
+            <i class="ti ti-heart-filled"></i>
+          </div>
+          <span>Love</span>
+        </button>
+        <button class="app" data-app="instagram" style="--i: 4">
+          <div class="icon" style="background: #7fa9cf">
+            <i class="ti ti-brand-instagram"></i>
+          </div>
+          <span>Doksli</span>
+        </button>
+      </div>
+
+      <div id="dock">
+        <button class="app" data-app="pesan" style="--i: 5">
+          <div class="icon" style="background: #86bc85">
+            <i class="ti ti-message-circle"></i>
+          </div>
+        </button>
+        <button class="app" data-app="catatan" style="--i: 6">
+          <div class="icon" style="background: #b9a6db">
+            <i class="ti ti-notes"></i>
+          </div>
+        </button>
+        <button class="app" data-app="surat" style="--i: 7">
+          <div class="icon" style="background: #3f5b7a">
+            <i class="ti ti-mail"></i>
+            <span class="badge">1</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <section id="puisi" class="screen appscreen">
+      <div class="app-body">
+        <header class="a-head a-in" style="--d: 0">
+          <button class="back" data-back aria-label="Kembali">
+            <i class="ti ti-chevron-left"></i>
+          </button>
+          <h2>Baca</h2>
+        </header>
+        <div class="puisi-scroll">
+          <h3 class="a-in" style="--d: 1">"half friend half crush"</h3>
+          <p class="a-in" style="--d: 2">
+            Haiiii, disclaimer Aku tidak pandai merangkai kata kata, jadi tolong
+            dimaklumkan segala kekurangan ak dalam membuat ini yh
+          </p>
+          <p class="a-in" style="--d: 3">
+            Aku tak pernah menyangka akan jadi seperti ini, bagaimana bisa orang
+            yang sudah lama sekali kukenal, kini ialah yang seringkali hinggap di
+            mimpiku, mungkin tuhan belum bosan dengan untaian kataku tentang
+            keindahanmu, mungkin juga ia senang, Barangkali jari jemari ku tak
+            cukup mahir untuk mengabadikan keindahanmu, biarlah tuhan menjadi
+            saksi, bahwa namaku, nama orang tuaku, dan namamulah yang paling
+            sering kusebut dalam doa yang tak akan pernah selesai.
+          </p>
+          <p class="a-in" style="--d: 4">
+            Sudah selesai dengan doaku, kini aku ingin memuji bagaimana tentang
+            cantiknya dirimu, keindahanmu tak bisa dijelaskan oleh kata kata, bahkan aku pun bertanya kepada semesta, bagaimana bisa ia menciptakan manusia seindah dirimu? “jika semesta adalah penulis, maka dirimulah
+            paragraf terindah nya” itulah kalimat yang sangat amat menggambarkan
+            dirimu.
+          </p>
+          <p class="a-in" style="--d: 5">
+            aku memang bukan penyair, aku hanya seseorang yang mencari kata kata
+            di kepalanya, namun jika bisa mencurahkan isi hatiku di karya ini,
+            aku ingin sekali mengucapkan bahwa aku sangat bersyukur mempunyai
+            tempat untuk aku bisa mengeluarkan semua keluh kesahku dan cerita
+            cerita lucuku yang didengar baik olehmu.
+          </p>
+          <p class="a-in" style="--d: 6">
+            “ill patiently wait for u until the time is right”.
+          </p>
+          </p>
+        </div>
+      </div>
+    </section>
+    <section id="foto" class="screen appscreen">
+      <div class="app-body">
+        <header class="a-head a-in" style="--d: 0">
+          <button class="back" data-back aria-label="Kembali">
+            <i class="ti ti-chevron-left"></i>
+          </button>
+          <h2>Foto</h2>
+          <span id="foto-count"></span>
+        </header>
+        <div id="foto-stage" class="a-in" style="--d: 2"></div>
+        <p class="hint a-in" style="--d: 4">geser buat lanjut</p>
+        <div id="foto-dots" class="a-in" style="--d: 5"></div>
+      </div>
+    </section>
+
+    <section id="game" class="screen appscreen">
+      <canvas id="g-canvas"></canvas>
+      <div class="app-body">
+        <header class="a-head a-in" style="--d: 0">
+          <button class="back" data-back aria-label="Kembali">
+            <i class="ti ti-chevron-left"></i>
+          </button>
+          <h2>Game</h2>
+        </header>
+
+        <div id="g-hud" class="off">
+          <i class="ti ti-heart-filled"></i>
+          <div id="g-bar"><div id="g-fill"></div></div>
+          <span id="g-count">0/25</span>
+        </div>
+
+        <div id="g-intro">
+          <i class="ti ti-heart-filled g-bigheart"></i>
+          <h3>Tangkap anunya</h3>
+          <p>Tap tap layarnya dulu kakakkkk</p>
+          <div class="g-legend">
+            <span><i class="ti ti-heart-filled r"></i>+1</span>
+            <span><i class="ti ti-heart-filled y"></i>+3</span>
+          </div>
+          <button id="g-start" class="g-btn">Mulai</button>
+        </div>
+
+        <p id="g-hint" class="off">tap hatinya sebelum jatuh</p>
+
+        <div id="g-final">
+          <p id="g-l0" class="g-line">GG DAN KEREN KAK KATA ILHAM</p>
+          <div id="g-l2" class="g-line">Μου αρέσεις<em>(mu arésis)</em></div>
+          <div id="g-act" class="g-line">
+            <button id="g-again" class="g-btn">Main lagi</button>
+            <button class="g-btn ghost" data-back>Balik</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="love" class="screen appscreen">
+      <canvas id="kal-canvas"></canvas>
+      <div class="app-body">
+        <header class="a-head a-in" style="--d: 0">
+          <button class="back" data-back aria-label="Kembali">
+            <i class="ti ti-chevron-left"></i>
+          </button>
+        </header>
+        <p id="kal-cap">hai panasea</p>
+      </div>
+    </section>
+
+    <section id="instagram" class="screen appscreen">
+      <div class="app-body">
+        <header class="a-head a-in" style="--d: 0">
+          <button class="back" data-back aria-label="Kembali">
+            <i class="ti ti-chevron-left"></i>
+          </button>
+          <div class="dm-avatar">
+            <i class="ti ti-user"></i><img src="amal.jpeg" alt="" />
+          </div>
+          <h2 class="dm-name">nylouisiy</h2>
+          <i class="ti ti-phone dm-ic"></i>
+          <i class="ti ti-video dm-ic"></i>
+        </header>
+        <div id="dm-list" class="dm-list"></div>
+        <div class="dm-input a-in" style="--d: 3">
+          <span class="dm-cam"><i class="ti ti-camera-filled"></i></span>
+          <span class="dm-ph">Kirim pesan...</span>
+          <i class="ti ti-microphone"></i>
+          <i class="ti ti-photo"></i>
+          <i class="ti ti-mood-smile"></i>
+        </div>
+      </div>
+    </section>
+
+    <audio id="musik" src="panasea.mp3" loop preload="auto"></audio>
+
+    <script src="script.js"></script>
+    <script src="home.js"></script>
+    <script src="apps.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
