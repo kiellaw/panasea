@@ -24,9 +24,9 @@ goTo = function (id) {
 /* ============ FOTO: POLAROID ============ */
 // Ganti src dengan foto lu (taruh di folder "foto/"). Kalau gak ketemu, tampil kotak kosong.
 const FOTO = [
-  { src: "letda.JPEG", cap: "peak & bimasakti" },
-  { src: "jenggot.JPEG", cap: "''filter ini bagus''" },
-  { src: "haha.JPEG", cap: "EHKOLUCU" },
+  { src: "letda.jpeg", cap: "peak & bimasakti" },
+  { src: "jenggot.jpeg", cap: "''filter ini bagus''" },
+  { src: "haha.jpeg", cap: "EHKOLUCU" },
   { src: "natal.jpeg", cap: "INIJUGALUCU" },
   { src: "candid.jpeg", cap: "my model candid gwa" },
   { src: "amal.jpeg", cap: "siapa maw dibaca amalnya?" },
